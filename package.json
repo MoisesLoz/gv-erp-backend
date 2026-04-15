@@ -1,0 +1,21 @@
+{
+  "name": "erp-backend",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apigateway",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:gateway": "npm run dev -w apigateway",
+    "dev:user": "npm run dev -w @erp/user-service",
+    "dev:groups": "npm run dev -w @erp/groups-service",
+    "dev:tickets": "npm run dev -w @erp/tickets-service",
+    "dev:all": "concurrently -n GATEWAY,USER,GROUPS,TICKETS -c blue,green,magenta,cyan \"npm run dev:gateway\" \"npm run dev:user\" \"npm run dev:groups\" \"npm run dev:tickets\"",
+    "dev:all:quiet": "concurrently -n GATEWAY,USER,GROUPS,TICKETS -c blue,green,magenta,cyan \"set LOG_LEVEL=warn&& npm run dev:gateway\" \"set LOG_LEVEL=warn&& npm run dev:user\" \"set LOG_LEVEL=warn&& npm run dev:groups\" \"set LOG_LEVEL=warn&& npm run dev:tickets\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

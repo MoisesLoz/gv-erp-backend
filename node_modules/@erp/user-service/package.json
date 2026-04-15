@@ -1,0 +1,16 @@
+{
+  "name": "@erp/user-service",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node src/server.js"
+  },
+  "dependencies": {
+    "@erp/shared": "0.1.0",
+    "@fastify/jwt": "^9.1.0",
+    "dotenv": "^16.6.1",
+    "fastify": "^5.6.1",
+    "pg": "^8.16.3"
+  }
+}
